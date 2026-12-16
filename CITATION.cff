@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint for mathematical results and the versioned repository for code and data."
+type: software
+title: "A classification of Parker residue rings — verification code and data"
+authors:
+  - family-names: Snelling
+    given-names: Shawn Calvin
+    affiliation: AXEZENT AI Research
+version: "1.0.0"
+date-released: "2026-12-16"
+repository-code: "https://github.com/shawncalvinsnelling/AXEZENT-Complete-Classification-of-Parker-Residue-Rings"
+url: "https://github.com/shawncalvinsnelling/AXEZENT-Complete-Classification-of-Parker-Residue-Rings/blob/main/manuscript.pdf"
+preferred-citation:
+  type: unpublished
+  title: "A classification of Parker residue rings"
+  authors:
+    - family-names: Snelling
+      given-names: Shawn Calvin
+      affiliation: AXEZENT AI Research
+  year: 2026
+  version: "1.0.0"
+  notes: "Research preprint for independent review."
+  url: "https://github.com/shawncalvinsnelling/AXEZENT-Complete-Classification-of-Parker-Residue-Rings/blob/main/manuscript.pdf"

@@ -1,4 +1,7 @@
-# Magic squares of squares over the integers modulo n
+# A classification of Parker residue rings
+
+[Typeset preprint](manuscript.pdf) · [Verification guide](README.md)
+
 
 Shawn Calvin Snelling · AXEZENT AI Research. This AI-assisted research draft uses the centered square-pair method in the AXZ Research Atlas. External review and historical priority are unverified.
 
@@ -52,3 +55,9 @@ parker.py represents collisions as 36-bit masks. audit.py repeats the classifica
 
 The two classifications agree. In particular 120 is already an exception beyond the last term 114 in the [A309810 table](https://oeis.org/A309810/b309810.txt) consulted. We interpret that entry specifically as Z/nZ in light of its Cain reference. The finite-field list and the ring list are different.
 [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 30, 31, 32, 33, 34, 36, 38, 39, 40, 42, 43, 44, 46, 47, 48, 49, 51, 52, 56, 57, 60, 62, 64, 66, 67, 68, 69, 72, 75, 76, 78, 80, 84, 86, 88, 92, 93, 94, 96, 100, 102, 104, 112, 114, 120, 124, 129, 132, 134, 136, 138, 141, 144, 147, 152, 156, 168, 172, 176, 184, 186, 188, 192, 196, 201, 204, 208, 228, 240, 248, 258, 264, 268, 272, 276, 282, 300, 304, 312, 336, 344, 368, 372, 376, 402, 408, 456, 496, 516, 528, 536, 552, 564, 588, 624, 688, 744, 752, 804, 816, 912, 1032, 1072, 1104, 1128, 1488, 1608, 2064, 2256, 3216]
+
+## 4. Checking the complement
+
+The finite reduction gives 96,768 divisors including 1. For each row of [witnesses.csv](witnesses.csv), [certificate.py](certificate.py) checks all nine entries for distinctness and square membership and computes the eight line sums. A witness modulo m gives one modulo md whenever gcd(m,d) = 1. Combine each cell with zero modulo d by the Chinese remainder theorem. Distinctness survives projection onto the original component, roots combine with zero, and the line sums agree in both components.
+
+The 123 rows and their coprime extensions cover exactly 96,631 divisors. Together with the 136 direct nonexistence checks and the excluded divisor 1, these exhaust the candidate set. The certificate checker also verifies the prime rows of the field table up to 20,000, using Euler’s criterion for each nonzero witness entry.

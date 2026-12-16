@@ -1,0 +1,32 @@
+name: Verify classification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Check the 136 Parker rings and repeat the classification
+        run: python audit.py
+      - name: Check witnesses and coprime extensions
+        run: python certificate.py
+      - name: Confirm that missing evidence fails verification
+        run: |
+          mkdir "$RUNNER_TEMP/incomplete"
+          cp certificate.py fields.csv rings.txt "$RUNNER_TEMP/incomplete/"
+          sed '2d' witnesses.csv > "$RUNNER_TEMP/incomplete/witnesses.csv"
+          cd "$RUNNER_TEMP/incomplete"
+          if python certificate.py 2>error.log; then exit 1; fi
+          grep -F "incomplete or conflicting coverage" error.log
+      - name: Regenerate tables and compare with the archived data
+        run: |
+          python -m pip install -r requirements.txt
+          python parker.py
+          git diff --exit-code -- fields.csv rings.txt

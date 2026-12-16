@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=15pt,headsep=17pt,footskip=32pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152E46}
+\definecolor{sea}{HTML}{076960}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,
+pdftitle={A classification of Parker residue rings},
+pdfauthor={Shawn Calvin Snelling},pdfsubject={Research preprint, version 1.0.0}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}AXEZENT AI RESEARCH}
+\fancyhead[R]{\sffamily\small\color{ink}Number theory \enspace / \enspace Preprint 1.0.0}
+\fancyfoot[L]{\sffamily\small\color{ink}Shawn Calvin Snelling \enspace / \enspace 16 December 2026}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\topic}[1]{\par\vspace{6pt}{\color{sea}\large\sffamily\bfseries #1}\par}
+\newcommand{\heading}[2]{\pdfbookmark[1]{#2}{pg#1}{\color{ink}\LARGE\sffamily\bfseries #1\enspace #2\par}\vspace{4pt}}
+\newcommand{\repo}{https://github.com/shawncalvinsnelling/AXEZENT-Complete-Classification-of-Parker-Residue-Rings}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{Main result}{result}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont A classification of Parker residue rings\par}
+{\large Shawn Calvin Snelling}\quad{\color{sea}AXEZENT AI Research}\par
+{\small Research preprint for independent review \enspace$\cdot$\enspace \href{\repo}{Code and certificates}}\par
+\topic{Abstract}
+For which $n\ge2$ does $\Z/n\Z$ admit a magic square of nine distinct squares? We give a computer-assisted argument that precisely 136 moduli fail. A character bound and two lifting constructions reduce the problem to 96,767 moduli. We classify these by intersecting sets of equal positions. A second certificate uses 123 explicit examples to cover every positive case. The two extrema agree with Cain's Conjectures 9.3 and 9.4 [1].
+\topic{1\quad Definitions and result}
+A square residue is any $x^2\bmod n$, including zero. Call an array a \emph{witness} if its nine entries are pairwise distinct square residues and all three rows, three columns and both principal diagonals have the same sum modulo $n$. Following Cain, call the ring \emph{Parker} when it has no witness.
+
+\textbf{Theorem (computer-assisted).} The Parker residue rings $\Z/n\Z$, $n\ge2$, are precisely those in Table 1 on page 4. The largest odd modulus is $201$ and the largest overall is $3216$.
+
+The statement concerns cyclic residue rings. It leaves open the classical question of nine distinct integer squares. A field with $p^k$ elements and the ring $\Z/p^k\Z$ differ for $k>1$.
+\topic{The centered form}
+Let $e$ be the center and $s$ the line sum. The four lines through $e$ count every entry once and the center three more times, giving $4s=3s+3e$. Thus $s=3e$ and opposite entries sum to $2e$. Write the top corners as $e+a,e+b$. Subtracting $e$ from each cell leaves
+\[
+ \begin{pmatrix}
+ a & -a-b & b\\ b-a & 0 & a-b\\ -b & a+b & -a
+ \end{pmatrix}. \tag{1}
+\]
+Conversely every line in (1) sums to zero. This uses no division. If $S$ is the set of squares and $D_e=\{t:e+t,e-t\in S\}$, the square condition is exactly
+\[
+ e\in S,\qquad a,b,a+b,a-b\in D_e.
+\]
+Distinctness is a separate test on the nine offsets $ia+jb$ with $i,j\in\{-1,0,1\}$.
+\newpage
+\heading{2}{Bounding the possible moduli}
+\topic{Large primes}
+Let $p>20{,}000$ be prime and let $\chi$ be the quadratic character on $\F_p$, with $\chi(0)=0$. We seek a witness with $e=1$. First choose $a\notin\{0,\pm1,\pm2\}$ such that $1\pm a$ are squares. Indeed,
+\[
+ \sum_a(1+\chi(1+a))(1+\chi(1-a))=p-\chi(-1).
+\]
+The linear sums vanish. For the quadratic term, $y^2=a^2-1$ has $p-1$ solutions since $(a-y)(a+y)=1$, so $\sum_a\chi(a^2-1)=-1$. The five exclusions cost at most 20 in weight.
+
+Now consider the six linear forms $L(b)=1\pm(b+t)$ for $t=0,a,-a$. Their roots are distinct since a collision would force $a\in\{0,\pm1,\pm2\}$. Expand the product below. Every term from $k>0$ factors is a character of a squarefree polynomial of degree $k$, so the Weil bound [2] gives
+\[
+ \sum_b\prod_L(1+\chi(L(b)))\ \ge\
+ p-\sqrt p\sum_{k=1}^6\binom6k(k-1)=p-129\sqrt p.
+\]
+Equality of two offsets implies $ua+vb=0$ with $u,v\in\{0,\pm1,\pm2\}$ not both zero. Thus $b$ lies in $\{0,\pm a,\pm2a,\pm a/2\}$. These values contribute at most $7\cdot64$. The lower bound exceeds this already at $20{,}000$ and increases thereafter. A remaining positive term supplies all six required squares, with zero permitted.
+\topic{Small primes and lifting}
+For each odd prime at most $20{,}000$, a nonzero square center can be scaled to 1. Center 0 is the only other case. Testing (1) gives the exceptional odd primes
+\[
+ 3,5,7,11,13,17,19,23,31,43,47,67.
+\]
+Section 3 explains how to verify this list directly. For any other odd prime lift $e,a,b$ to integers. If one cell vanishes modulo $p$, adjust $e$ to the negative of its lifted offset, keeping that cell exactly zero. All other cells are unit squares modulo $p$ and lift to squares at every precision by simple-root lifting. Distinctness persists modulo $p^k$.
+
+For any odd prime use $(e,a,b)=(1,p,3p)$ when $p^{k-1}\ge9$. The nine values $1+jp$, $-4\le j\le4$, are distinct squares modulo $p^k$. For $2^k$ replace $p$ in this triple by 8 when $k\ge7$. Each value is 1 modulo 8. For $r\ge3$ adding $2^{r-1}$ to an odd root toggles its square by $2^r$ modulo $2^{r+1}$, proving the lift by induction.
+\newpage
+\heading{3}{The finite classification}
+If $m$ has a witness and $\gcd(m,d)=1$, combine it with the zero array modulo $d$ by the Chinese remainder theorem (CRT). Roots combine entry by entry, line sums agree and distinctness survives modulo $m$. Applying this to each full prime-power component shows that every Parker modulus divides
+\[
+ M=2^6\,3^2\,5^2\,7^2\cdot11\cdot13\cdot17\cdot19\cdot23\cdot31\cdot43\cdot47\cdot67.
+\]
+There are $7\cdot3^3\cdot2^9-1=96{,}767$ divisors greater than 1.
+\topic{Enumeration by equal positions}
+For each allowed prime power $q$, enumerate (1) with every square center and every admissible pair of offsets. Allow repetitions locally. Record the subset of the 36 unordered pairs of positions whose values agree. For coprime factors two positions agree globally precisely when they agree in both components. Thus combination is set intersection. Every combination is attainable by CRT on $e,a,b$ and on the nine roots.
+
+Start at modulus 1 with all pairs equal. At each prime take either no factor or one allowed power and intersect every retained set with every local set. Induction gives exactly the possible collision sets at each retained modulus. If the empty set occurs, discard that modulus and its extensions by later primes, by the coprime construction above. The final survivors except 1 give Table 1. The program \texttt{parker.py} represents each set by a 36-bit integer.
+\topic{Checking both sides of the answer}
+The following checks use only the Python standard library and the stored tables.
+
+\textbf{Negative cases.} For each of the 136 listed moduli, \texttt{audit.py} tests every square center directly. Negating or exchanging offsets permutes the array, and a self-negative offset forces a collision. Thus $0<b<a<n/2$ suffices. This also checks all exceptional primes. A second run through the CRT argument uses actual top corners and equality partitions, in reverse prime order.
+
+\textbf{Positive cases.} For every other odd prime through $20{,}000$, \texttt{certificate.py} checks a stored witness by Euler's criterion, distinctness and all eight sums. It then checks 123 explicit arrays by direct squaring and forms every product of their moduli with a coprime factor allowed by $M$. The resulting set is exactly the complement of Table 1 among divisors $n>1$ of $M$. This covers $96{,}631$ moduli. Together with Section 2 this proves the stated classification subject to the finite computations. \hfill$\square$
+\newpage
+\heading{4}{Complete list and reproducibility}
+\textbf{Table 1.} The 136 Parker moduli in increasing order, read across each row.
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rrrrrrrrrrrrrrrr@{}}
+\toprule
+2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17\\
+18 & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 & 28 & 30 & 31 & 32 & 33 & 34 & 36\\
+38 & 39 & 40 & 42 & 43 & 44 & 46 & 47 & 48 & 49 & 51 & 52 & 56 & 57 & 60 & 62\\
+64 & 66 & 67 & 68 & 69 & 72 & 75 & 76 & 78 & 80 & 84 & 86 & 88 & 92 & 93 & 94\\
+96 & 100 & 102 & 104 & 112 & 114 & 120 & 124 & 129 & 132 & 134 & 136 & 138 & 141 & 144 & 147\\
+152 & 156 & 168 & 172 & 176 & 184 & 186 & 188 & 192 & 196 & 201 & 204 & 208 & 228 & 240 & 248\\
+258 & 264 & 268 & 272 & 276 & 282 & 300 & 304 & 312 & 336 & 344 & 368 & 372 & 376 & 402 & 408\\
+456 & 496 & 516 & 528 & 536 & 552 & 564 & 588 & 624 & 688 & 744 & 752 & 804 & 816 & 912 & 1032\\
+1072 & 1104 & 1128 & 1488 & 1608 & 2064 & 2256 & 3216\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of these moduli 28 are odd. The table refers only to $\Z/n\Z$ when comparing with \href{https://oeis.org/A309810}{OEIS A309810}. For example, $120$ belongs to this list.
+\topic{Why the coprimality condition matters}
+The following array is a witness modulo 50. Each of the eight sums is 3 modulo 50.
+\[
+ \begin{pmatrix}36&11&6\\21&1&31\\46&41&16\end{pmatrix}
+\]
+Yet $100$ is Parker. In fact every square modulo 4 is 0 or 1, and opposite entries sum to twice the center, forcing every cell to equal the center modulo 4. Distinctness modulo 100 would then require distinctness modulo 25, which Table 1 excludes.
+\topic{Reproduction}
+Download the \href{\repo}{research repository}. Run \texttt{python3 audit.py} and \texttt{python3 certificate.py} from its root. To regenerate the data, install the pinned dependency and run \texttt{python3 parker.py}. The extension-field rows in \texttt{fields.csv} are supplementary. Related finite-field work includes \href{https://hal.science/hal-05703840}{Haiech} and \href{https://doi.org/10.5281/zenodo.23027866}{Lai}.
+\topic{References and research status}
+{\small
+[1] O. M. Cain. \emph{Gaussian Integers, Rings, Finite Fields, and the Magic Square of Squares}. \href{https://arxiv.org/abs/1908.03236v2}{arXiv:1908.03236v2} (2019), Section 9, p.~14.
+
+[2] R. Lidl and H. Niederreiter. \emph{Finite Fields}, 2nd ed., Cambridge University Press, 1997, Theorem 5.41.
+
+Shawn Calvin Snelling, AXEZENT AI Research. AI tools assisted with the derivation, drafting and verification code. Independent review and historical priority remain unconfirmed.}
+\end{document}

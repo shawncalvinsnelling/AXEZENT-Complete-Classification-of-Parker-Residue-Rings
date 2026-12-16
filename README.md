@@ -1,23 +1,63 @@
-# A proposed classification of Parker residue rings
+# A classification of Parker residue rings
 
 **Shawn Calvin Snelling · AXEZENT AI Research**
+Research preprint · Version 1.0.0 · 16 December 2026
 
-For which integers n ≥ 2 is it impossible to arrange nine distinct square residues modulo n in a 3 × 3 magic square? Such a residue ring is called Parker. Zero is allowed as a square.
+[Read the paper (PDF)](manuscript.pdf) · [Proof notes](proof.md) · [Complete list](rings.txt) · [Cite this work](CITATION.cff)
 
-The [draft argument](proof.md) reduces the problem to a finite calculation. The [candidate list](rings.txt) contains **136 moduli**. Its largest odd member is **201** and its largest member is **3216**, in agreement with [Cain’s Conjectures 9.3 and 9.4](https://arxiv.org/abs/1908.03236v2). Independent review and historical priority remain open.
+[![Verify classification](https://github.com/shawncalvinsnelling/AXEZENT-Complete-Classification-of-Parker-Residue-Rings/actions/workflows/verify.yml/badge.svg)](https://github.com/shawncalvinsnelling/AXEZENT-Complete-Classification-of-Parker-Residue-Rings/actions/workflows/verify.yml)
 
-## Reproduce the calculation
+For which integers *n* ≥ 2 is it impossible to arrange nine distinct square residues modulo *n* in a 3 × 3 magic square? We allow zero as a square and require all rows, columns and both diagonals to have the same sum modulo *n*. We call a residue ring with no such array **Parker**.
 
-Run from this directory in a Python 3.11 environment.
+The proposed computer-assisted proof gives **136 Parker residue rings**. It supports [O. M. Cain’s Conjectures 9.3 and 9.4, p. 14](https://arxiv.org/pdf/1908.03236v2#page=14) under this definition.
+
+| Moduli | Number of Parker rings | Largest modulus |
+| --- | ---: | ---: |
+| Odd | 28 | 201 |
+| Even | 108 | 3,216 |
+| All | 136 | 3,216 |
+
+## Why the calculation is finite
+
+A character-sum bound handles primes above 20,000. Explicit squares for smaller primes and constructions for prime powers restrict the possible Parker moduli to 96,768 divisors of a single integer. Excluding 1 leaves 96,767 cases.
+
+- **136 cases without a square.** A direct search checks every listed modulus. A second calculation combines partitions of equal cells in reverse prime order and recovers the same list.
+- **96,631 cases with a square.** The [123 explicit examples](witnesses.csv) cover every remaining case by extension across coprime factors. Page 4 explains why coprimality matters using 50 and 100.
+
+## Verify the result
+
+From the repository root, run both checks with Python 3.11 and its standard library.
 
 ```sh
-python3 -m pip install -r requirements.txt
-python3 parker.py
 python3 audit.py
+python3 certificate.py
 ```
 
-The first script regenerates the [finite-field table](fields.csv) and the residue-ring list using collision masks. The second directly checks each listed modulus and repeats the classification by combining partitions of equal positions in reverse prime order. Both depend on the reduction in the draft.
+Expect the direct count of 136, agreement of the second classification, and coverage of 96,631 moduli. The [automated checks](.github/workflows/verify.yml) also remove a witness in a temporary copy and require verification to fail.
 
-Finite fields and cyclic residue rings of the same order can have different square residues. The field calculation supplies the prime cases needed for the ring argument. The existence of a magic square of nine distinct integer squares remains open.
+To regenerate the tables in a clean checkout, install the pinned dependency in a virtual environment.
 
-The [companion preprint](https://doi.org/10.5281/zenodo.25304367) addresses the separate record-count question in Conjecture 9.2.
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python parker.py
+git diff --exit-code -- fields.csv rings.txt
+```
+
+An empty diff means both files match the archived data. To typeset the [source](manuscript.tex), run `pdflatex manuscript.tex` twice with TeX Live installed.
+
+## Data guide
+
+| File | Contents |
+| --- | --- |
+| [rings.txt](rings.txt) | Sorted JSON array of the 136 moduli |
+| [witnesses.csv](witnesses.csv) | Modulus followed by nine square residues in row order |
+| [fields.csv](fields.csv) | Odd prime powers through 20,000, characteristic, degree, defining polynomial and a row-order witness where one exists |
+
+Field elements use base-*p* digits in increasing degree. The polynomial column omits the monic leading coefficient. An empty array means the field search found no witness. Only prime rows enter the residue-ring proof. Extension fields and cyclic residue rings of equal size can give different answers.
+
+## Scope and review
+
+This AI-assisted preprint is open for independent review. Historical priority remains unverified. The calculations depend on the mathematical reduction in the paper. They leave the classical problem of nine distinct integer squares open.
+
+The [companion preprint on record moduli](https://doi.org/10.5281/zenodo.25304367) addresses Cain’s separate Conjecture 9.2.
