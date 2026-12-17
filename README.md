@@ -1,7 +1,9 @@
 # A classification of Parker residue rings
 
-**Shawn Calvin Snelling · AXEZENT AI Research**
+**Shawn Calvin Snelling · AXEZENT AI Research**  
 Research preprint · Version 1.0.0 · 16 December 2026
+
+[![DOI 10.5281/zenodo.25323039](https://zenodo.org/badge/DOI/10.5281/zenodo.25323039.svg)](https://doi.org/10.5281/zenodo.25323039)
 
 [Read the paper (PDF)](manuscript.pdf) · [Proof notes](proof.md) · [Complete list](rings.txt) · [Cite this work](CITATION.cff)
 
@@ -60,4 +62,12 @@ Field elements use base-*p* digits in increasing degree. The polynomial column o
 
 This AI-assisted preprint is open for independent review. Historical priority remains unverified. The calculations depend on the mathematical reduction in the paper. They leave the classical problem of nine distinct integer squares open.
 
-The [companion preprint on record moduli](https://doi.org/10.5281/zenodo.25304367) addresses Cain’s separate Conjecture 9.2.
+## Cite this preprint
+
+Snelling, S. C. (2026). *A Classification of Parker Residue Rings* (Version 1.0.0) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25323039
+
+Use the DOI above for this version. The [all-versions DOI](https://doi.org/10.5281/zenodo.25323038) resolves to the latest version. [Author ORCID](https://orcid.org/0009-0009-3605-7109)
+
+## Companion paper
+
+[Infinitely Many Exceptional Record Moduli for Magic Squares of Squares](https://doi.org/10.5281/zenodo.25304367) presents a proposed disproof of Cain’s Conjecture 9.2 on record moduli. [Verification code and data](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli)

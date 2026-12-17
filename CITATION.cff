@@ -5,6 +5,7 @@ title: "A classification of Parker residue rings — verification code and data"
 authors:
   - family-names: Snelling
     given-names: Shawn Calvin
+    orcid: "https://orcid.org/0009-0009-3605-7109"
     affiliation: AXEZENT AI Research
 version: "1.0.0"
 date-released: "2026-12-16"
@@ -12,12 +13,31 @@ repository-code: "https://github.com/shawncalvinsnelling/AXEZENT-Complete-Classi
 url: "https://github.com/shawncalvinsnelling/AXEZENT-Complete-Classification-of-Parker-Residue-Rings/blob/main/manuscript.pdf"
 preferred-citation:
   type: unpublished
-  title: "A classification of Parker residue rings"
+  title: "A Classification of Parker Residue Rings"
   authors:
     - family-names: Snelling
       given-names: Shawn Calvin
       affiliation: AXEZENT AI Research
+      orcid: "https://orcid.org/0009-0009-3605-7109"
   year: 2026
   version: "1.0.0"
+  doi: "10.5281/zenodo.25323039"
+  url: "https://doi.org/10.5281/zenodo.25323039"
+  publisher:
+    name: Zenodo
   notes: "Research preprint for independent review."
-  url: "https://github.com/shawncalvinsnelling/AXEZENT-Complete-Classification-of-Parker-Residue-Rings/blob/main/manuscript.pdf"
+references:
+  - type: unpublished
+    title: "Infinitely Many Exceptional Record Moduli for Magic Squares of Squares"
+    authors:
+      - family-names: Snelling
+        given-names: Shawn Calvin
+        affiliation: AXEZENT AI Research
+        orcid: "https://orcid.org/0009-0009-3605-7109"
+    year: 2026
+    version: "1.0.1"
+    doi: "10.5281/zenodo.25304367"
+    url: "https://doi.org/10.5281/zenodo.25304367"
+    publisher:
+      name: Zenodo
+    notes: "Research preprint for independent review."
