@@ -1,0 +1,3 @@
+Odd primes through 20000 checked. Exceptions: [3, 5, 7, 11, 13, 17, 19, 23, 31, 43, 47, 67]
+96767 candidates, 96631 covered, 136 direct exclusions. Table 1 matches.
+28 odd, max 201. Overall max 3216. 50 works, 100 fails.

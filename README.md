@@ -26,6 +26,10 @@ A character-sum bound handles primes above 20,000. Explicit squares for smaller 
 - **136 cases without a square.** A direct search checks every listed modulus. A second calculation combines partitions of equal cells in reverse prime order and recovers the same list.
 - **96,631 cases with a square.** The [123 explicit examples](witnesses.csv) cover every remaining case by extension across coprime factors. Page 4 explains why coprimality matters using 50 and 100.
 
+## Proof audit and Lean 4
+
+The [audit report](audit/README.md) reviews the written argument and documents the [Python checks](audit/check.py), [Lean proofs and finite checks](audit/Proof.lean), and [run log](audit/run.log). Lean recomputes the list of 136 moduli. The character-sum estimate and the link between the enumeration and the mathematical definition still require written arguments.
+
 ## Verify the result
 
 From the repository root, run both checks with Python 3.11 and its standard library.

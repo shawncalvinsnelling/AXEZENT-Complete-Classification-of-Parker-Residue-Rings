@@ -1,0 +1,28 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Odd primes through 20000 checked. Exceptions: [3, 5, 7, 11, 13, 17, 19, 23, 31, 43, 47, 67]
+96767 candidates, 96631 covered, 136 direct exclusions. Table 1 matches.
+28 odd, max 201. Overall max 3216. 50 works, 100 fails.
+Rejected witnesses.csv 35,29,21 entries
+Rejected witnesses.csv 35,29,21 line sums
+Rejected witnesses.csv 35,29,21,30,16,15,14,0,9,1 incomplete or conflicting
+Rejected rings.txt , 3216] incomplete or conflicting
+'centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liftOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'smallPrimes' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'classificationRun' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'directNegatives' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'extrema' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'allOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'allTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sixRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'oddConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'twoConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liftWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maxima' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
