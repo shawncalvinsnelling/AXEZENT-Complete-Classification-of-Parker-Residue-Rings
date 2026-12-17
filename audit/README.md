@@ -1,5 +1,7 @@
 # Audit of the Parker classification · Conjectures 9.3 and 9.4
 
+> **Follow-up.** The [Lean 4 formalization](../formal/README.md) proves the full classification for every n ≥ 2 and both maximum statements (201 and 3216) for grids of nine distinct square residues. A finite Legendre-symbol cover replaces the analytic bound. The proof uses native_decide and trusts compiled evaluation. The report below describes the initial audit.
+
 **Finding.** The finite classification reproduced exactly. I found no counterexample or fatal gap in the written reduction under the stated definition. The proof still relies on a classical character bound and on the correspondence between the mathematics and the programs. Lean checks parts of that chain. This AI-assisted audit is neither external peer review nor a certification of priority.
 
 Audited [v1.0.0](https://doi.org/10.5281/zenodo.25323039), using repository revision `36d3b59adb9f89db23b3a0a641e392e39b84c6a9`. Compare [Cain, §§5, 8–9](https://arxiv.org/pdf/1908.03236v2#page=14), [the manuscript](../manuscript.pdf), [proof notes](../proof.md) and the [companion audit](https://github.com/shawncalvinsnelling/AXEZENT-Infinitely-Many-Exceptional-Record-Moduli/tree/main/audit).

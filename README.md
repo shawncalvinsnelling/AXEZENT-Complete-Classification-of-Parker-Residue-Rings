@@ -28,7 +28,7 @@ A character-sum bound handles primes above 20,000. Explicit squares for smaller 
 
 ## Proof audit and Lean 4
 
-The [audit report](audit/README.md) reviews the written argument and documents the [Python checks](audit/check.py), [Lean proofs and finite checks](audit/Proof.lean), and [run log](audit/run.log). Lean recomputes the list of 136 moduli. The character-sum estimate and the link between the enumeration and the mathematical definition still require written arguments.
+The [audit report](audit/README.md) reviews the written argument and documents the [Python checks](audit/check.py), [Lean proofs and finite checks](audit/Proof.lean), and [run log](audit/run.log). The [Lean 4 formalization](formal/README.md) proves the full classification for every n ≥ 2 and both maximum statements (201 and 3216) for grids of nine distinct square residues. A finite Legendre-symbol cover replaces the analytic bound. The proof uses native_decide and trusts compiled evaluation.
 
 ## Verify the result
 

@@ -1,0 +1,41 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking ../audit/Proof.lean
+'centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liftOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'smallPrimes' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'classificationRun' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'directNegatives' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'extrema' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'allOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'allTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sixRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'oddConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'twoConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liftWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maxima' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Base.lean
+Checking Data.lean
+Checking Cover.lean
+'Parker.large' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Seeds.lean
+Checking Finite.lean
+'Parker.finiteCase' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Positive.lean
+'Parker.positive' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Negative.lean
+'Parker.negative' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Main.lean
+'Parker.classification' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Parker.cain93' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Parker.cain94' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
